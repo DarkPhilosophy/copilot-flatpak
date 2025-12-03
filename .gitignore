@@ -1,0 +1,15 @@
+# flatpak-builder outputs
+build-dir/
+repo/
+.files/
+.flatpak-builder/
+*.log
+
+# Node / Electron build artifacts (if any)
+node_modules/
+dist/
+*.tgz
+
+# OS files
+.DS_Store
+*.swp

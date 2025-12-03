@@ -1,0 +1,41 @@
+{
+  "app-id": "org.kenvandine.CopilotDesktop",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "23.08",
+  "sdk": "org.freedesktop.Sdk",
+  "command": "copilot-desktop",
+  "finish-args": [
+    "--share=network",
+    "--share=ipc",
+    "--talk-name=org.freedesktop.Notifications",
+    "--socket=x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=home"
+  ],
+  "modules": [
+    {
+      "name": "copilot-desktop",
+      "buildsystem": "simple",
+      "build-commands": [
+        "mkdir -p /app/linux-unpacked",
+        "cp -a linux-unpacked/. /app/linux-unpacked/",
+        "rm -f /app/linux-unpacked/chrome-sandbox",
+        "mkdir -p /app/bin",
+        "cat > /app/bin/copilot-desktop <<'WRAP'\n#!/usr/bin/env bash\ncd /app/linux-unpacked\nexec ./copilot-desktop --no-sandbox \"$@\"\nWRAP",
+        "chmod +x /app/bin/copilot-desktop",
+        "mkdir -p /app/share/icons/hicolor/256x256/apps",
+        "if ls /app/linux-unpacked/*.png >/dev/null 2>&1; then cp /app/linux-unpacked/*.png /app/share/icons/hicolor/256x256/apps/org.kenvandine.CopilotDesktop.png; fi",
+        "mkdir -p /app/share/applications",
+        "cat > /app/share/applications/org.kenvandine.CopilotDesktop.desktop <<'DESK'\n[Desktop Entry]\nName=Copilot Desktop\nExec=copilot-desktop\nIcon=org.kenvandine.CopilotDesktop\nType=Application\nCategories=Utility;\nDESK"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "linux-unpacked",
+          "dest": "linux-unpacked"
+        }
+      ]
+    }
+  ]
+}
